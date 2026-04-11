@@ -1,0 +1,19 @@
+# populated by scripts/stats.js
+generated_at: null
+source: manual  # manual | thanos
+builds:
+  per_day: null          # all Concourse jobs
+  app_builds_per_day: null  # _develop jobs only
+  success_rate: null
+  avg_duration_seconds: null
+clusters:
+  total: null
+workloads:
+  running: null
+environments:
+  total: null
+base_images:
+  total: null
+  zero_cve: null
+  last_scanned: null
+  critical_vulns: null

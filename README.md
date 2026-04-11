@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Waypoint Starter
 
-## Getting Started
+A team operating system — a structured site any engineering team can use to make themselves legible to the people around them.
 
-First, run the development server:
+Four questions every visitor can answer:
+
+- **What does this team offer?** — Capabilities
+- **Who do they work with?** — Partners
+- **What are they building now?** — Active Projects
+- **How do I work with them?** — How to Engage
+
+## Quick Start
 
 ```bash
+git clone https://github.com/nondualworks/waypoint-starter.git
+cd waypoint-starter
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Make It Yours
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Edit `data/config.yaml` — team name, vocabulary, sprint cadence
+2. Edit `data/capabilities/index.yaml` — what your team offers
+3. Edit `data/partners.yaml` — who you collaborate with
+4. Edit `data/projects.yaml` — what you're building
+5. Edit `data/team.yaml` — who's on the team
 
-## Learn More
+All pages read from YAML files in `data/`. Change the data, the site updates.
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+data/                   YAML files — single source of truth
+content/                Markdown prose (how-to-engage, onboarding, retro)
+docs/                   Diataxis documentation (tutorials, how-to, reference, explanation, decisions)
+scripts/                Automation (scope-creep, stats, context generation)
+src/
+  app/                  Next.js App Router pages
+  components/           React components (catalog, home, layout, team, projects, etc.)
+  lib/                  Utilities (yaml reader, types, docs scanner)
+  styles/               Design tokens, global styles, custom overrides
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pages
 
-## Deploy on Vercel
+| Zone | Routes |
+|------|--------|
+| Marketing | `/` `/capabilities` `/partners` `/engage` `/overview` |
+| Work | `/work` `/work/projects` `/work/team` `/work/retro` `/work/knowledge` `/work/onboarding` `/work/rituals` `/work/idp` |
+| Meta | `/meta` + section indexes + 35 doc pages |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js 15** App Router, TypeScript strict
+- **Tailwind CSS** — extend pattern only
+- **shadcn/ui** primitives ported to .tsx (no Radix dependency)
+- **js-yaml** for data layer
+- **IBM Plex Sans** + **JetBrains Mono** fonts
+- Unicode icons only — no icon library
+
+## Vocabulary
+
+Waypoint uses configurable vocabulary. In `data/config.yaml`:
+
+```yaml
+vocabulary:
+  consumers: "Customers"    # or Users, Clients, Tenants
+  planes: "Planes"          # or Domains, Squads, Areas
+  intake: "Intake"          # or Requests, Tickets
+  rotation: "Support Rotation"
+```
+
+## Deploy
+
+**Vercel** (recommended):
+Connect the repo and push. Zero config.
+
+**Docker**:
+```bash
+docker build -t waypoint .
+docker run -p 3000:3000 waypoint
+```
+
+**Static export**:
+Uncomment `output: 'export'` in `next.config.mjs`, then `npm run build`. Serve the `out/` directory.
+
+## Related Repos
+
+| Repo | What |
+|------|------|
+| `nondualworks/waypoint-starter` | This repo — vendor-agnostic contract |
+| `nondualworks/waypoint-demo` | Demo with Vercel stack, two fictional teams at Meridian Corp |
+
+## License
+
+Apache 2.0
