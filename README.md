@@ -9,6 +9,8 @@ Four questions every visitor can answer:
 - **What are they building now?** — Active Projects
 - **How do I work with them?** — How to Engage
 
+**See it live:** [PE Demo](https://waypoint-demo-ebon.vercel.app) | [Data Platform Demo](https://waypoint-demo-dp.vercel.app) — two fictional teams at Meridian Corp built from this starter.
+
 ## Quick Start
 
 ```bash
